@@ -1,6 +1,7 @@
 # RUNBOOK — Operations Guide
 
-> Scope: Operating the **GCP Compute → External Security Pipelines** integration in production.
+> Scope: Example operational guidance for a **GCP Compute → External
+> Security Pipelines** deployment.
 
 ## 1) Health Checks (Daily)
 
@@ -23,12 +24,15 @@
    - If extended outage > 30 min, switch to **Pub/Sub buffer** path per change record.
 
 3. **Alert: NAT Port Exhaustion**
-   - Drain canary VMs; roll out **connection pooling** and **keep‑alive** in agent config.
+   - Drain canary VMs; roll out **connection pooling** and **keep‑alive**
+     in agent config.
    - Scale NAT or shard egress across multiple NATs.
 
 ## 3) Standard Changes
 
-- **Update allowlist**: PR against `scripts/bash/example-egress-allowlist.json` → change ticket → apply via `04_firewall_egress.sh`.
+- **Update allowlist**: PR against
+  `scripts/bash/example-egress-allowlist.json` → change ticket → apply
+  via `04_firewall_egress.sh`.
 - **Rotate CA bundle**: Replace bundle on VMs, restart agents in waves.
 - **Add workload**: Label VM, attach baseline Ops Agent config, enroll in dashboards.
 
@@ -54,4 +58,5 @@
 
 ---
 
-**Remember**: Never paste tenant IDs, IPs, or hostnames into tickets or PRs. Use redacted tokens (e.g., `collector.example`).
+**Remember**: Never paste tenant IDs, IPs, or hostnames into tickets
+or PRs. Use redacted tokens (e.g., `collector.example`).
